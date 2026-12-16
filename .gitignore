@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Datos locales de Docker, PostgreSQL y Odoo
+pg-data/
+odoo-data/
+postgresql/
+filestore/
+sessions/
+*.log
+.env
+
+# Editor y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Módulos de prueba que no van al repo
+custom_addons/mi_primer_modulo/

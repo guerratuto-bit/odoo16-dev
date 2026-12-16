@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_biometric_device" model="ir.actions.act_window">
+        <field name="name">Dispositivos Biométricos</field>
+        <field name="res_model">biometric.device</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_biometric_device_root" name="Relojes Biométricos" sequence="10"/>
+    <menuitem id="menu_biometric_operation" name="Operaciones" parent="menu_biometric_device_root" sequence="10"/>
+    <menuitem id="menu_biometric_device" name="Dispositivos" parent="menu_biometric_operation" action="action_biometric_device"/>
+
+</odoo>

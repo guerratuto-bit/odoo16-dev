@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:15
+    container_name: odoo16_db
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo16-db-data:/var/lib/postgresql/data/pgdata
+    restart: unless-stopped
+
+  web:
+    image: odoo:16.0
+    container_name: odoo16_web
+    depends_on:
+      - db
+    ports:
+      - "8069:8069"
+      - "8072:8072"
+    volumes:
+      - odoo16-web-data:/var/lib/odoo
+      - ./config:/etc/odoo
+      - ./custom_addons:/mnt/extra-addons
+    command: odoo --dev=xml,reload
+    restart: unless-stopped
+
+volumes:
+  odoo16-web-data:
+  odoo16-db-data:
