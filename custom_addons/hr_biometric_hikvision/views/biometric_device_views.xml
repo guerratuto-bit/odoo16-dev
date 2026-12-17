@@ -1,6 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <record id="view_biometric_device_tree" model="ir.ui.view">
+        <field name="name">biometric.device.tree</field>
+        <field name="model">biometric.device</field>
+        <field name="arch" type="xml">
+            <tree string="Dispositivos Biométricos">
+                <field name="name"/>
+                <field name="ip_address"/>
+                <field name="port"/>
+                <field name="model_type"/>
+                <field name="branch_name"/>
+                <field name="is_online"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_biometric_device_form" model="ir.ui.view">
+        <field name="name">biometric.device.form</field>
+        <field name="model">biometric.device</field>
+        <field name="arch" type="xml">
+            <form string="Dispositivo Biométrico">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="model_type"/>
+                            <field name="branch_name"/>
+                        </group>
+                        <group>
+                            <field name="ip_address"/>
+                            <field name="port"/>
+                            <field name="is_online"/>
+                            <field name="install_date"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Observaciones técnicas">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_biometric_device_search" model="ir.ui.view">
+        <field name="name">biometric.device.search</field>
+        <field name="model">biometric.device</field>
+        <field name="arch" type="xml">
+            <search string="Buscar Relojes Biométricos">
+                <field name="name"/>
+                <field name="ip_address"/>
+                <field name="branch_name"/>
+                <filter name="filter_online" string="Online" domain="[('is_online', '=', True)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_by_model_type" string="Sucursal" context="{'group_by':'branch_name'}"/>
+                    <filter name="group_by_branch_name" string="Modelo" context="{'group_by':'model_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
     <record id="action_biometric_device" model="ir.actions.act_window">
         <field name="name">Dispositivos Biométricos</field>
         <field name="res_model">biometric.device</field>
