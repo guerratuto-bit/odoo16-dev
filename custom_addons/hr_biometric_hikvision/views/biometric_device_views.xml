@@ -24,6 +24,7 @@
                 <sheet>
                     <group>
                         <group>
+                            <field name="responsible_user_id"/>
                             <field name="name"/>
                             <field name="model_type"/>
                             <field name="branch_name"/>
@@ -39,6 +40,15 @@
                     <notebook>
                         <page string="Observaciones técnicas">
                             <field name="notes"/>
+                        </page>
+                        <page string="Marcaciones">
+                            <field name="log_ids">
+                                <tree editable="bottom">
+                                    <field name="employee_code"/>
+                                    <field name="punch_time"/>
+                                    <field name="punch_type"/>
+                                </tree>
+                            </field>
                         </page>
                     </notebook>
                 </sheet>

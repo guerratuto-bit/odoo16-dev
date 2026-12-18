@@ -25,4 +25,6 @@ class BiometricDevice(models.Model):
                     'El puerto de conexión debe estar entre 1 y 65535.'
                 )
     
+    responsible_user_id = fields.Many2one('res.users', string='Responsable técnico')
+    log_ids = fields.One2many('biometric.log', 'device_id', string='Marcaciones')
     
