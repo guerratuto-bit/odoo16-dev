@@ -28,6 +28,7 @@
                             <field name="name"/>
                             <field name="model_type"/>
                             <field name="branch_name"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
                         </group>
                         <group>
                             <field name="ip_address"/>

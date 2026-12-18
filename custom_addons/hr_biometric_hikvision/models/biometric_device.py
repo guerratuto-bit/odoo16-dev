@@ -16,6 +16,8 @@ class BiometricDevice(models.Model):
     install_date = fields.Date(string='Fecha de Instalación')
     notes = fields.Text(string='Observaciones técnicas')
     port = fields.Integer(string='Puerto de conexión', default=8000)
+    tag_ids = fields.Many2many('biometric.tag', string='Etiquetas')
+    
     
     @api.constrains('port')
     def _check_port (self):
