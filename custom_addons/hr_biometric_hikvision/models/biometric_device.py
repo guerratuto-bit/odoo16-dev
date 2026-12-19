@@ -44,3 +44,20 @@ class BiometricDevice(models.Model):
                 record.connection_url = f'http://{record.ip_address}:{record.port}'
             else:
                 record.connection_url = ''
+                
+    @api.onchange('model_type')
+    def _onchange_model_type(self):
+        for record in self:
+            if record.model_type == 'k1a8503':
+                record.port = 8000
+            elif record.model_type == 'k1t8003':
+                record.port = 8000
+                
+    @api.onchange('is_online')
+    def _onchange_is_online(self):
+        for record in self:
+            if record.is_online:
+                record.notes = 'El dispositivo está en línea.'
+            else:
+                record.notes = 'El dispositivo está fuera de línea.'
+            
