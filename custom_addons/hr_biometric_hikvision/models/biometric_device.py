@@ -30,3 +30,17 @@ class BiometricDevice(models.Model):
     responsible_user_id = fields.Many2one('res.users', string='Responsable técnico')
     log_ids = fields.One2many('biometric.log', 'device_id', string='Marcaciones')
     
+    log_count = fields.Integer(string='Cantidad de marcaciones', compute='_compute_log_count')
+    @api.depends('log_ids')
+    def _compute_log_count(self):
+        for record in self:
+            record.log_count = len(record.log_ids)
+            
+    connection_url = fields.Char(string='URL de conexión', compute='_compute_connection_url', store=True)
+    @api.depends('ip_address', 'port')
+    def _compute_connection_url(self):
+        for record in self:
+            if record.ip_address and record.port:
+                record.connection_url = f'http://{record.ip_address}:{record.port}'
+            else:
+                record.connection_url = ''

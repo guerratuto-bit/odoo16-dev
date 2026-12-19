@@ -12,6 +12,7 @@
                 <field name="model_type"/>
                 <field name="branch_name"/>
                 <field name="is_online"/>
+                <field name="log_count"/>
             </tree>
         </field>
     </record>
@@ -29,12 +30,14 @@
                             <field name="model_type"/>
                             <field name="branch_name"/>
                             <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="log_count"/>
                         </group>
                         <group>
                             <field name="ip_address"/>
                             <field name="port"/>
                             <field name="is_online"/>
                             <field name="install_date"/>
+                            <field name="connection_url"/>
                         </group>
                     </group>
                     
